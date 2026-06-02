@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>HSK 1 — Luyện viết</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+:root {
+  --bg: #f7f5f0;
+  --surface: #ffffff;
+  --surface2: #eeecea;
+  --surface3: #e5e2dd;
+  --border: rgba(0,0,0,0.08);
+  --border2: rgba(0,0,0,0.15);
+  --text: #1c1a17;
+  --text2: #6e6b63;
+  --text3: #a09d96;
+  --red-bg: #fef2f2; --red: #c0392b; --red-border: #fca5a5;
+  --green-bg: #f0fdf4; --green: #16a34a; --green-border: #86efac;
+  --amber-bg: #fffbeb; --amber: #b45309; --amber-border: #fcd34d;
+  --blue-bg: #eff6ff; --blue: #1d4ed8; --blue-border: #93c5fd;
+  --accent: #c0392b;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  /* safe areas */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161412; --surface: #1f1d1a; --surface2: #2a2824; --surface3: #333028;
+    --border: rgba(255,255,255,0.08); --border2: rgba(255,255,255,0.15);
+    --text: #f2ede6; --text2: #9e9b93; --text3: #5e5b54;
+    --red-bg: #2a1212; --red: #f87171; --red-border: #7f1d1d;
+    --green-bg: #0f2a18; --green: #4ade80; --green-border: #14532d;
+    --amber-bg: #271b09; --amber: #fbbf24; --amber-border: #78350f;
+    --blue-bg: #0c1a35; --blue: #93c5fd; --blue-border: #1e3a5f;
+  }
+}
+
+html { height: 100%; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 0;
+  overscroll-behavior: none;
+}
+
+/* ── APP SHELL ── */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* ── TOP HEADER ── */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: calc(var(--safe-top) + 10px) 16px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: rgba(247,245,240,0.92);
+}
+@media (prefers-color-scheme: dark) {
+  .top-bar { background: rgba(22,20,18,0.92); }
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+.logo-char {
+  width: 34px;
+  height: 34px;
+  background: var(--text);
+  color: var(--bg);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Noto Serif SC', serif;
+  font-size: 20px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.learned-badge {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text2);
+  background: var(--surface2);
+  padding: 5px 11px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+}
+
+/* ── SCROLL AREA ── */
+.scroll-area {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px 16px calc(var(--safe-bottom) + 80px);
+}
+
+/* ── BOTTOM NAV ── */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  display: flex;
+  padding: 6px 0 calc(var(--safe-bottom) + 4px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+@media (prefers-color-scheme: dark) {
+  .bottom-nav { background: rgba(31,29,26,0.95); }
+}
+
+.nav-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 4px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--text3);
+  transition: color 0.15s;
+  font-family: 'DM Sans', sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  min-height: 52px;
+}
+.nav-tab.active { color: var(--text); }
+.nav-icon {
+  font-size: 22px;
+  line-height: 1;
+  transition: transform 0.15s;
+}
+.nav-tab.active .nav-icon { transform: scale(1.1); }
+.nav-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+/* ── PANELS ── */
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* ── CARDS ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+}
+
+/* ────────────────────────────
+   FLASHCARD
+──────────────────────────── */
+.fc-card-tap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  padding: 28px 20px;
+  position: relative;
+  overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.fc-card-tap:active { transform: scale(0.98); background: var(--surface2); }
+
+.fc-hanzi {
+  font-size: 96px;
+  line-height: 1;
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 700;
+}
+.fc-pinyin { font-size: 22px; color: var(--text2); letter-spacing: 1px; }
+.fc-meaning { font-size: 18px; font-weight: 600; }
+.fc-hint {
+  font-size: 12px;
+  color: var(--text3);
+  position: absolute;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.fc-hint::before { content: "👆"; font-size: 14px; }
+.fc-stroke-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  font-size: 11px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  padding: 3px 9px;
+  border-radius: 99px;
+  color: var(--text2);
+}
+
+.fc-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+.fc-info-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+.fc-info-label {
+  font-size: 10px;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 5px;
+}
+.fc-info-val {
+  font-size: 15px;
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 700;
+  color: var(--text);
+}
+.fc-info-sub { font-size: 12px; color: var(--text2); margin-top: 3px; }
+
+.fc-nav-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+.fc-prog {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text2);
+}
+.fc-action-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* ────────────────────────────
+   BUTTONS
+──────────────────────────── */
+button {
+  font-family: 'DM Sans', sans-serif;
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border2);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.12s, transform 0.1s, opacity 0.12s;
+  -webkit-tap-highlight-color: transparent;
+  min-height: 44px;
+}
+button:active { transform: scale(0.97); background: var(--surface2); }
+.btn-primary {
+  background: var(--text);
+  color: var(--bg);
+  border-color: transparent;
+}
+.btn-primary:active { opacity: 0.85; background: var(--text); }
+.btn-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.btn-lg { padding: 14px 20px; font-size: 15px; font-weight: 600; border-radius: var(--radius-lg); }
+.btn-full { width: 100%; }
+
+/* ────────────────────────────
+   DRAW / LUYỆN VIẾT
+──────────────────────────── */
+.draw-char-hero {
+  text-align: center;
+  padding: 20px;
+  background: var(--surface2);
+  border-radius: var(--radius-xl);
+  margin-bottom: 12px;
+}
+.draw-char-big {
+  font-size: 88px;
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 700;
+  line-height: 1;
+}
+.draw-meta-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.draw-meta-pill {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text2);
+}
+.draw-meta-pill b { color: var(--text); }
+
+.draw-canvas-wrap {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  margin-bottom: 12px;
+  aspect-ratio: 1;
+  width: 100%;
+  max-width: 340px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.canvas-grid-svg {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+}
+.guide-overlay {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 100px;
+  font-family: 'Noto Serif SC', serif;
+  color: var(--text);
+  opacity: 0.12;
+  pointer-events: none;
+  display: none;
+  line-height: 1;
+  user-select: none;
+}
+#drawCanvas {
+  display: block;
+  cursor: crosshair;
+  touch-action: none;
+  width: 100%;
+  height: 100%;
+}
+
+.draw-tool-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.draw-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.draw-prog {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text2);
+}
+
+.rate-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+.rate-btn {
+  padding: 12px 8px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid;
+  font-family: 'DM Sans', sans-serif;
+  min-height: 48px;
+  transition: transform 0.1s, opacity 0.12s;
+  -webkit-tap-highlight-color: transparent;
+}
+.rate-btn:active { transform: scale(0.97); }
+.r-hard { background: var(--red-bg); color: var(--red); border-color: var(--red-border); }
+.r-ok { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-border); }
+.r-easy { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+
+/* ────────────────────────────
+   QUIZ
+──────────────────────────── */
+.quiz-score-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.score-label { font-size: 13px; font-weight: 600; color: var(--text2); min-width: 48px; }
+.score-track {
+  flex: 1;
+  height: 6px;
+  background: var(--surface3);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.score-fill { height: 6px; background: var(--green); border-radius: 99px; transition: width 0.4s cubic-bezier(.4,0,.2,1); }
+.score-pct { font-size: 12px; font-weight: 600; color: var(--text2); min-width: 34px; text-align: right; }
+
+.quiz-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 28px 20px 24px;
+  text-align: center;
+  margin-bottom: 14px;
+}
+.quiz-instruct { font-size: 12px; color: var(--text3); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+.quiz-hanzi { font-size: 80px; font-family: 'Noto Serif SC', serif; font-weight: 700; line-height: 1; }
+.quiz-pinyin { font-size: 16px; color: var(--text2); margin-top: 6px; letter-spacing: 0.5px; }
+
+.choices-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+.choice {
+  padding: 14px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  transition: all 0.12s;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.3;
+  -webkit-tap-highlight-color: transparent;
+}
+.choice:active { background: var(--surface2); }
+.choice.correct { background: var(--green-bg); border-color: var(--green-border); color: var(--green); font-weight: 600; }
+.choice.wrong { background: var(--red-bg); border-color: var(--red-border); color: var(--red); }
+
+.quiz-result {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text2);
+  min-height: 24px;
+  margin-bottom: 12px;
+}
+
+.quiz-footer {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.quiz-footer button { flex: 1; }
+.quiz-footer select {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  padding: 10px 8px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border2);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  min-height: 44px;
+  flex: 1;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+/* ────────────────────────────
+   EXAM
+──────────────────────────── */
+.exam-setup-header {
+  text-align: center;
+  padding: 20px 0 16px;
+}
+.exam-setup-header h2 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+.exam-setup-header p { font-size: 14px; color: var(--text2); line-height: 1.6; }
+
+.exam-type-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 16px 0;
+}
+.exam-opt {
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px 14px;
+  cursor: pointer;
+  transition: all 0.12s;
+  -webkit-tap-highlight-color: transparent;
+}
+.exam-opt:active { transform: scale(0.98); }
+.exam-opt.selected { border-color: var(--text); background: var(--surface2); }
+.exam-opt .opt-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.exam-opt .opt-desc { font-size: 12px; color: var(--text2); line-height: 1.4; }
+
+.exam-meta-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+  align-items: center;
+}
+.exam-meta-row label { font-size: 13px; color: var(--text2); white-space: nowrap; }
+.exam-meta-row select {
+  flex: 1;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  padding: 10px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border2);
+  background: var(--surface);
+  color: var(--text);
+  min-height: 44px;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.exam-running-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.exam-title-col .exam-title { font-size: 15px; font-weight: 700; }
+.exam-title-col .exam-section { font-size: 12px; color: var(--text2); margin-top: 2px; }
+.exam-timer {
+  font-size: 26px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.exam-timer.ok { color: var(--green); }
+.exam-timer.warn { color: var(--amber); }
+.exam-timer.danger { color: var(--red); }
+
+.exam-progress-bar { height: 4px; background: var(--surface3); border-radius: 99px; margin-bottom: 12px; }
+.exam-progress-fill { height: 4px; background: var(--text); border-radius: 99px; transition: width 0.4s; }
+
+.exam-dot-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 14px;
+}
+.exam-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text3);
+  transition: all 0.12s;
+  -webkit-tap-highlight-color: transparent;
+}
+.exam-dot.current { border-color: var(--text); color: var(--text); background: var(--surface2); }
+.exam-dot.answered { background: var(--surface2); color: var(--text); border-color: var(--border2); }
+.exam-dot.correct-dot { background: var(--green-bg); border-color: var(--green-border); color: var(--green); }
+.exam-dot.wrong-dot { background: var(--red-bg); border-color: var(--red-border); color: var(--red); }
+
+.exam-q-num { font-size: 11px; color: var(--text3); margin-bottom: 6px; }
+.exam-section-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 99px;
+  margin-bottom: 10px;
+}
+.sec-listen { background: var(--blue-bg); color: var(--blue); }
+.sec-read { background: var(--amber-bg); color: var(--amber); }
+.sec-write { background: var(--green-bg); color: var(--green); }
+
+.exam-question {
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 16px;
+  color: var(--text);
+}
+.exam-choices-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+.exam-choice {
+  padding: 13px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  transition: all 0.12s;
+  min-height: 50px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  -webkit-tap-highlight-color: transparent;
+}
+.exam-choice:active:not(:disabled) { background: var(--surface2); }
+.exam-choice.selected { border-color: var(--text); background: var(--surface2); }
+.exam-choice.correct { background: var(--green-bg); border-color: var(--green-border); color: var(--green); font-weight: 600; }
+.exam-choice.wrong { background: var(--red-bg); border-color: var(--red-border); color: var(--red); }
+.exam-choice:disabled { cursor: default; }
+
+.exam-nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  gap: 8px;
+}
+.exam-nav-info { font-size: 13px; font-weight: 600; color: var(--text2); }
+
+.exam-bottom-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+.exam-bottom-row .btn-quit {
+  background: none;
+  border: 1px solid var(--red-border);
+  color: var(--red);
+  flex: 0 0 auto;
+  padding: 10px 16px;
+}
+
+/* Results */
+.result-hero { text-align: center; padding: 24px 0 16px; }
+.result-circle {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  border: 4px solid var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+}
+.result-score { font-size: 36px; font-weight: 700; line-height: 1; }
+.result-score-lbl { font-size: 12px; color: var(--text2); margin-top: 2px; }
+.result-grade { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+.result-sub { font-size: 14px; color: var(--text2); }
+
+.result-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 16px 0;
+}
+.stat-box { background: var(--surface2); border-radius: var(--radius); padding: 14px 10px; text-align: center; }
+.stat-num { font-size: 24px; font-weight: 700; }
+.stat-lbl { font-size: 12px; color: var(--text2); margin-top: 3px; }
+
+.breakdown-label { font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+.breakdown-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.breakdown-row:last-child { border-bottom: none; }
+.breakdown-name { min-width: 100px; font-size: 13px; color: var(--text2); }
+.breakdown-track { flex: 1; height: 8px; background: var(--surface3); border-radius: 99px; overflow: hidden; }
+.breakdown-fill { height: 8px; border-radius: 99px; }
+.breakdown-pct { min-width: 38px; text-align: right; font-weight: 600; font-size: 13px; }
+
+.wrong-review-title { font-size: 15px; font-weight: 600; margin: 16px 0 10px; }
+.wrong-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 8px;
+}
+.wrong-hanzi { font-size: 32px; font-family: 'Noto Serif SC', serif; min-width: 44px; }
+.wrong-info .wr-py { font-size: 12px; color: var(--text2); }
+.wrong-info .wr-vn { font-size: 14px; font-weight: 500; }
+.wrong-tag {
+  margin-left: auto;
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: var(--red-bg);
+  color: var(--red);
+  border: 1px solid var(--red-border);
+  white-space: nowrap;
+}
+
+.result-actions { display: flex; gap: 10px; margin-top: 20px; }
+.result-actions button { flex: 1; }
+
+/* ────────────────────────────
+   WORDLIST
+──────────────────────────── */
+.search-row {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  padding-bottom: 10px;
+  margin-bottom: 0;
+}
+.search-input-wrap {
+  position: relative;
+  margin-bottom: 10px;
+}
+.search-input-wrap::before {
+  content: "🔍";
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 15px;
+  pointer-events: none;
+}
+.search-input {
+  width: 100%;
+  padding: 11px 14px 11px 38px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border2);
+  font-size: 15px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 46px;
+  -webkit-appearance: none;
+}
+.search-input:focus { outline: 2px solid var(--text); outline-offset: -1px; }
+
+.cat-scroll {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.cat-scroll::-webkit-scrollbar { display: none; }
+.cat-pill {
+  padding: 6px 14px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text2);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.12s;
+  flex-shrink: 0;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  -webkit-tap-highlight-color: transparent;
+}
+.cat-pill.active { background: var(--text); color: var(--bg); border-color: transparent; }
+
+.word-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.word-chip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 10px;
+  cursor: pointer;
+  transition: all 0.12s;
+  -webkit-tap-highlight-color: transparent;
+}
+.word-chip:active { background: var(--surface2); transform: scale(0.97); }
+.word-chip.learned { border-color: var(--green-border); background: var(--green-bg); }
+.chip-h { font-size: 28px; font-family: 'Noto Serif SC', serif; font-weight: 700; line-height: 1.2; }
+.chip-py { font-size: 11px; color: var(--text2); margin-top: 3px; }
+.chip-vn { font-size: 11px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+
+/* ── Responsive tweaks for larger screens ── */
+@media (min-width: 600px) {
+  .scroll-area { max-width: 600px; margin: 0 auto; }
+  .bottom-nav { max-width: 600px; left: 50%; transform: translateX(-50%); border-radius: 0; }
+  .fc-hanzi { font-size: 110px; }
+  .word-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+}
+
+/* ── section divider ── */
+.section-divider { height: 1px; background: var(--border); margin: 16px 0; }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="logo">
+      <div class="logo-char">汉</div>
+      <span>HSK 1</span>
+    </div>
+    <span class="learned-badge" id="learnedBadge">0 / 150 ✓</span>
+  </div>
+
+  <!-- SCROLL AREA -->
+  <div class="scroll-area" id="scrollArea">
+
+    <!-- ── FLASHCARD ── -->
+    <div class="panel active" id="panel-flashcard">
+      <div class="fc-card-tap card" id="fcCard" onclick="revealCard()">
+        <div class="fc-stroke-badge" id="fcStrokeBadge" style="display:none"></div>
+        <div class="fc-hanzi" id="fcHanzi">一</div>
+        <div id="fcPinyin" class="fc-pinyin" style="display:none"></div>
+        <div id="fcMeaning" class="fc-meaning" style="display:none"></div>
+        <div id="fcHint" class="fc-hint">Nhấn để xem nghĩa</div>
+      </div>
+
+      <div class="fc-info-grid">
+        <div class="fc-info-box">
+          <div class="fc-info-label">Ví dụ</div>
+          <div class="fc-info-val" id="fcEx">—</div>
+          <div class="fc-info-sub" id="fcExVn">—</div>
+        </div>
+        <div class="fc-info-box">
+          <div class="fc-info-label">Thông tin</div>
+          <div class="fc-info-sub" id="fcMeta">—</div>
+        </div>
+      </div>
+
+      <div class="fc-nav-row" style="margin-top:14px;">
+        <button class="btn-icon" onclick="fcNav(-1)">← Trước</button>
+        <span class="fc-prog" id="fcProg">1 / 150</span>
+        <button class="btn-icon" onclick="fcNav(1)">Tiếp →</button>
+      </div>
+      <div class="fc-action-row">
+        <button class="btn-primary btn-icon" onclick="markLearned()">✓ Đã biết</button>
+        <button class="btn-icon" onclick="shuffleCards()">🔀 Trộn</button>
+      </div>
+    </div>
+
+    <!-- ── LUYỆN VIẾT ── -->
+    <div class="panel" id="panel-draw">
+      <div class="draw-char-hero">
+        <div class="draw-char-big" id="drawHanzi">一</div>
+        <div class="draw-meta-row">
+          <span class="draw-meta-pill"><b id="drawPinyin">yī</b></span>
+          <span class="draw-meta-pill" id="drawMeaning">một</span>
+          <span class="draw-meta-pill" id="drawStrokes">1 nét</span>
+          <span class="draw-meta-pill" id="drawPos">số từ</span>
+        </div>
+        <div style="font-size:12px;color:var(--text2);margin-top:8px;" id="drawEx">—</div>
+      </div>
+
+      <div class="draw-canvas-wrap">
+        <svg class="canvas-grid-svg" viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg">
+          <line x1="140" y1="0" x2="140" y2="280" stroke="rgba(128,128,128,0.18)" stroke-width="1" stroke-dasharray="6,5"/>
+          <line x1="0" y1="140" x2="280" y2="140" stroke="rgba(128,128,128,0.18)" stroke-width="1" stroke-dasharray="6,5"/>
+          <line x1="0" y1="0" x2="280" y2="280" stroke="rgba(128,128,128,0.1)" stroke-width="1" stroke-dasharray="6,5"/>
+          <line x1="280" y1="0" x2="0" y2="280" stroke="rgba(128,128,128,0.1)" stroke-width="1" stroke-dasharray="6,5"/>
+          <rect x="1" y="1" width="278" height="278" fill="none" stroke="rgba(128,128,128,0.15)" stroke-width="1"/>
+        </svg>
+        <div class="guide-overlay" id="guideOverlay"></div>
+        <canvas id="drawCanvas" width="280" height="280"></canvas>
+      </div>
+
+      <div class="draw-tool-row">
+        <button class="btn-icon" onclick="clearCanvas()">🗑 Xóa</button>
+        <button class="btn-icon" onclick="toggleGuide()" id="guideBtn">👁 Mẫu</button>
+        <button class="btn-icon" onclick="undoStroke()">↩ Hoàn tác</button>
+      </div>
+
+      <div class="draw-nav-row">
+        <button onclick="drawNav(-1)" style="flex:0 0 auto;padding:10px 18px;">←</button>
+        <span class="draw-prog" id="drawProg">1 / 150</span>
+        <button onclick="drawNav(1)" style="flex:0 0 auto;padding:10px 18px;">→</button>
+        <button onclick="drawRandom()" style="flex:0 0 auto;padding:10px 14px;">🎲</button>
+      </div>
+
+      <div class="rate-grid">
+        <button class="rate-btn r-hard" onclick="rateWord('hard')">😓 Khó</button>
+        <button class="rate-btn r-ok" onclick="rateWord('ok')">😐 Ổn</button>
+        <button class="rate-btn r-easy" onclick="rateWord('easy')">😊 Dễ</button>
+      </div>
+    </div>
+
+    <!-- ── QUIZ ── -->
+    <div class="panel" id="panel-quiz">
+      <div class="quiz-score-bar">
+        <span class="score-label" id="quizScoreLbl">0 / 0</span>
+        <div class="score-track"><div class="score-fill" id="quizFill" style="width:0%"></div></div>
+        <span class="score-pct" id="quizPct">—</span>
+      </div>
+
+      <div class="quiz-card">
+        <div class="quiz-instruct" id="quizInstruct">Chọn nghĩa đúng</div>
+        <div class="quiz-hanzi" id="quizChar">一</div>
+        <div class="quiz-pinyin" id="quizPy">yī</div>
+      </div>
+
+      <div class="choices-grid" id="quizChoices"></div>
+      <div class="quiz-result" id="quizResult"></div>
+
+      <div class="quiz-footer">
+        <button onclick="nextQuiz()">Câu tiếp →</button>
+        <button onclick="resetQuiz()">🔄</button>
+        <select id="quizMode" onchange="resetQuiz()">
+          <option value="vn">Chữ → Nghĩa</option>
+          <option value="py">Chữ → Pinyin</option>
+          <option value="rev">Nghĩa → Chữ</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- ── EXAM ── -->
+    <div class="panel" id="panel-exam">
+
+      <div id="examSetup">
+        <div class="exam-setup-header">
+          <h2>🎓 Thi HSK 1</h2>
+          <p>Mô phỏng đề thi HSK 1 thực tế gồm 3 phần: Nghe, Đọc và Viết.</p>
+        </div>
+
+        <div style="font-size:13px;font-weight:600;margin-bottom:10px;">Chọn kiểu thi</div>
+        <div class="exam-type-grid">
+          <div class="exam-opt selected" id="opt-full" onclick="selectExamType('full')">
+            <div class="opt-title">📋 Đầy đủ</div>
+            <div class="opt-desc">40 câu · 40 phút<br>Đủ 3 phần</div>
+          </div>
+          <div class="exam-opt" id="opt-quick" onclick="selectExamType('quick')">
+            <div class="opt-title">⚡ Nhanh</div>
+            <div class="opt-desc">20 câu · 20 phút<br>Ngẫu nhiên</div>
+          </div>
+          <div class="exam-opt" id="opt-listen" onclick="selectExamType('listen')">
+            <div class="opt-title">🎧 Nghe</div>
+            <div class="opt-desc">15 câu · 15 phút</div>
+          </div>
+          <div class="exam-opt" id="opt-read" onclick="selectExamType('read')">
+            <div class="opt-title">📖 Đọc</div>
+            <div class="opt-desc">20 câu · 20 phút</div>
+          </div>
+        </div>
+
+        <div class="exam-meta-row">
+          <label>Số câu</label>
+          <select id="examQCount">
+            <option value="20">20 câu</option>
+            <option value="30">30 câu</option>
+            <option value="40" selected>40 câu</option>
+          </select>
+          <label>Thời gian</label>
+          <select id="examTime">
+            <option value="20">20 phút</option>
+            <option value="30">30 phút</option>
+            <option value="40" selected>40 phút</option>
+            <option value="0">Không giới hạn</option>
+          </select>
+        </div>
+
+        <button class="btn-primary btn-full btn-lg" onclick="startExam()">Bắt đầu thi →</button>
+      </div>
+
+      <div id="examRunning" style="display:none;">
+        <div class="exam-running-header">
+          <div class="exam-title-col">
+            <div class="exam-title" id="examTitleBar">Bài thi HSK 1</div>
+            <div class="exam-section" id="examSectionInfo">Phần 1</div>
+          </div>
+          <div class="exam-timer ok" id="examTimer">40:00</div>
+        </div>
+        <div class="exam-progress-bar"><div class="exam-progress-fill" id="examProgFill" style="width:0%"></div></div>
+        <div class="exam-dot-row" id="examDotRow"></div>
+
+        <div class="card">
+          <div class="exam-q-num" id="examQNum">Câu 1 / 40</div>
+          <span class="exam-section-badge sec-listen" id="examSecLabel">Nghe hiểu</span>
+          <div class="exam-question" id="examQText"></div>
+          <div class="exam-choices-grid" id="examChoices"></div>
+          <div class="quiz-result" id="examFeedback"></div>
+          <div class="exam-nav-bar">
+            <button onclick="examNav(-1)">← Trước</button>
+            <span class="exam-nav-info" id="examNavInfo">1 / 40</span>
+            <button onclick="examNav(1)">Tiếp →</button>
+          </div>
+        </div>
+
+        <div class="exam-bottom-row">
+          <button class="btn-primary" onclick="submitExam()" style="flex:1;">Nộp bài</button>
+          <button class="btn-quit" onclick="confirmQuit()">Thoát</button>
+        </div>
+      </div>
+
+      <div id="examResult" style="display:none;">
+        <div class="result-hero">
+          <div class="result-circle" id="resultCircle">
+            <div class="result-score" id="resultNum">—</div>
+            <div class="result-score-lbl">điểm</div>
+          </div>
+          <div class="result-grade" id="resultGrade">—</div>
+          <div class="result-sub" id="resultSub">—</div>
+        </div>
+
+        <div class="result-stats-grid">
+          <div class="stat-box"><div class="stat-num" id="statCorrect">—</div><div class="stat-lbl">Đúng</div></div>
+          <div class="stat-box"><div class="stat-num" id="statWrong">—</div><div class="stat-lbl">Sai</div></div>
+          <div class="stat-box"><div class="stat-num" id="statTime">—</div><div class="stat-lbl">Thời gian</div></div>
+        </div>
+
+        <div class="card">
+          <div class="breakdown-label">Kết quả theo phần</div>
+          <div id="resultBreakdown"></div>
+        </div>
+
+        <div id="wrongReview"></div>
+
+        <div class="result-actions">
+          <button class="btn-primary" onclick="showExamSetup()">Thi lại</button>
+          <button onclick="reviewExam()">Xem đáp án</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── WORDLIST ── -->
+    <div class="panel" id="panel-list">
+      <div class="search-row">
+        <div class="search-input-wrap">
+          <input class="search-input" type="search" id="searchInput" placeholder="Tìm chữ, pinyin, nghĩa..." oninput="filterWords()" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        </div>
+        <div class="cat-scroll" id="catFilters"></div>
+      </div>
+      <div class="word-grid" id="wordGrid"></div>
+    </div>
+
+  </div><!-- /scroll-area -->
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="nav-tab active" onclick="switchTab('flashcard', this)">
+      <span class="nav-icon">🃏</span>
+      <span class="nav-label">Flashcard</span>
+    </button>
+    <button class="nav-tab" onclick="switchTab('draw', this)">
+      <span class="nav-icon">✍️</span>
+      <span class="nav-label">Viết</span>
+    </button>
+    <button class="nav-tab" onclick="switchTab('quiz', this)">
+      <span class="nav-icon">❓</span>
+      <span class="nav-label">Trắc nghiệm</span>
+    </button>
+    <button class="nav-tab" onclick="switchTab('exam', this)">
+      <span class="nav-icon">🎓</span>
+      <span class="nav-label">Thi HSK</span>
+    </button>
+    <button class="nav-tab" onclick="switchTab('list', this)">
+      <span class="nav-icon">📚</span>
+      <span class="nav-label">Từ vựng</span>
+    </button>
+  </nav>
+</div>
+
+<script>
+const HSK1 = [
+  {h:"爱",py:"ài",vn:"yêu",sc:10,pos:"động từ",ex:"我爱你",exvn:"Tôi yêu bạn"},
+  {h:"八",py:"bā",vn:"tám",sc:2,pos:"số từ",ex:"八个人",exvn:"tám người"},
+  {h:"爸爸",py:"bàba",vn:"bố",sc:13,pos:"danh từ",ex:"我爸爸",exvn:"bố tôi"},
+  {h:"杯子",py:"bēizi",vn:"cái cốc",sc:8,pos:"danh từ",ex:"一个杯子",exvn:"một cái cốc"},
+  {h:"北京",py:"Běijīng",vn:"Bắc Kinh",sc:7,pos:"danh từ riêng",ex:"北京天气",exvn:"thời tiết Bắc Kinh"},
+  {h:"本",py:"běn",vn:"quyển (lượng từ)",sc:5,pos:"lượng từ",ex:"一本书",exvn:"một quyển sách"},
+  {h:"不",py:"bù",vn:"không",sc:4,pos:"phó từ",ex:"不好",exvn:"không tốt"},
+  {h:"不客气",py:"bú kèqi",vn:"không có gì",sc:9,pos:"thành ngữ",ex:"不客气！",exvn:"Không có gì!"},
+  {h:"菜",py:"cài",vn:"rau/món ăn",sc:11,pos:"danh từ",ex:"吃菜",exvn:"ăn rau"},
+  {h:"茶",py:"chá",vn:"trà",sc:9,pos:"danh từ",ex:"喝茶",exvn:"uống trà"},
+  {h:"吃",py:"chī",vn:"ăn",sc:6,pos:"động từ",ex:"吃饭",exvn:"ăn cơm"},
+  {h:"出租车",py:"chūzūchē",vn:"taxi",sc:13,pos:"danh từ",ex:"坐出租车",exvn:"đi taxi"},
+  {h:"打电话",py:"dǎ diànhuà",vn:"gọi điện",sc:13,pos:"cụm động từ",ex:"打电话给你",exvn:"gọi điện cho bạn"},
+  {h:"大",py:"dà",vn:"to/lớn",sc:3,pos:"tính từ",ex:"很大",exvn:"rất to"},
+  {h:"的",py:"de",vn:"của (trợ từ)",sc:8,pos:"trợ từ",ex:"我的书",exvn:"sách của tôi"},
+  {h:"点",py:"diǎn",vn:"giờ/điểm",sc:9,pos:"lượng từ",ex:"三点",exvn:"ba giờ"},
+  {h:"电脑",py:"diànnǎo",vn:"máy tính",sc:13,pos:"danh từ",ex:"用电脑",exvn:"dùng máy tính"},
+  {h:"电视",py:"diànshì",vn:"tivi",sc:13,pos:"danh từ",ex:"看电视",exvn:"xem tivi"},
+  {h:"电影",py:"diànyǐng",vn:"phim",sc:14,pos:"danh từ",ex:"看电影",exvn:"xem phim"},
+  {h:"东西",py:"dōngxi",vn:"đồ vật",sc:6,pos:"danh từ",ex:"买东西",exvn:"mua đồ"},
+  {h:"都",py:"dōu",vn:"đều/cũng",sc:11,pos:"phó từ",ex:"都好",exvn:"đều tốt"},
+  {h:"读",py:"dú",vn:"đọc",sc:10,pos:"động từ",ex:"读书",exvn:"đọc sách"},
+  {h:"对不起",py:"duìbuqǐ",vn:"xin lỗi",sc:15,pos:"thành ngữ",ex:"对不起！",exvn:"Xin lỗi!"},
+  {h:"多",py:"duō",vn:"nhiều",sc:6,pos:"tính từ",ex:"很多",exvn:"rất nhiều"},
+  {h:"多少",py:"duōshǎo",vn:"bao nhiêu",sc:9,pos:"đại từ",ex:"多少钱",exvn:"bao nhiêu tiền"},
+  {h:"儿子",py:"érzi",vn:"con trai",sc:6,pos:"danh từ",ex:"我儿子",exvn:"con trai tôi"},
+  {h:"二",py:"èr",vn:"hai",sc:2,pos:"số từ",ex:"二十",exvn:"hai mươi"},
+  {h:"饭店",py:"fàndiàn",vn:"nhà hàng/khách sạn",sc:13,pos:"danh từ",ex:"去饭店",exvn:"đến nhà hàng"},
+  {h:"飞机",py:"fēijī",vn:"máy bay",sc:9,pos:"danh từ",ex:"坐飞机",exvn:"đi máy bay"},
+  {h:"分钟",py:"fēnzhōng",vn:"phút",sc:12,pos:"danh từ",ex:"五分钟",exvn:"năm phút"},
+  {h:"高兴",py:"gāoxìng",vn:"vui mừng",sc:13,pos:"tính từ",ex:"很高兴",exvn:"rất vui"},
+  {h:"个",py:"gè",vn:"cái/người (lượng từ)",sc:3,pos:"lượng từ",ex:"一个人",exvn:"một người"},
+  {h:"工作",py:"gōngzuò",vn:"công việc/làm việc",sc:8,pos:"danh/động từ",ex:"去工作",exvn:"đi làm"},
+  {h:"狗",py:"gǒu",vn:"chó",sc:8,pos:"danh từ",ex:"一只狗",exvn:"một con chó"},
+  {h:"汉语",py:"Hànyǔ",vn:"tiếng Trung",sc:11,pos:"danh từ",ex:"学汉语",exvn:"học tiếng Trung"},
+  {h:"好",py:"hǎo",vn:"tốt/khỏe",sc:6,pos:"tính từ",ex:"你好",exvn:"xin chào"},
+  {h:"号",py:"hào",vn:"số/ngày",sc:5,pos:"danh từ",ex:"几号",exvn:"ngày mấy"},
+  {h:"喝",py:"hē",vn:"uống",sc:12,pos:"động từ",ex:"喝水",exvn:"uống nước"},
+  {h:"和",py:"hé",vn:"và",sc:8,pos:"liên từ",ex:"你和我",exvn:"bạn và tôi"},
+  {h:"很",py:"hěn",vn:"rất",sc:9,pos:"phó từ",ex:"很好",exvn:"rất tốt"},
+  {h:"后面",py:"hòumian",vn:"phía sau",sc:9,pos:"danh từ",ex:"在后面",exvn:"ở phía sau"},
+  {h:"回",py:"huí",vn:"về/quay lại",sc:6,pos:"động từ",ex:"回家",exvn:"về nhà"},
+  {h:"会",py:"huì",vn:"biết/sẽ",sc:6,pos:"trợ động từ",ex:"会说",exvn:"biết nói"},
+  {h:"几",py:"jǐ",vn:"mấy/bao nhiêu",sc:2,pos:"đại từ",ex:"几个",exvn:"mấy cái"},
+  {h:"家",py:"jiā",vn:"nhà/gia đình",sc:10,pos:"danh từ",ex:"回家",exvn:"về nhà"},
+  {h:"叫",py:"jiào",vn:"gọi/tên là",sc:5,pos:"động từ",ex:"你叫什么",exvn:"bạn tên gì"},
+  {h:"今天",py:"jīntiān",vn:"hôm nay",sc:6,pos:"danh từ",ex:"今天几号",exvn:"hôm nay ngày mấy"},
+  {h:"九",py:"jiǔ",vn:"chín",sc:2,pos:"số từ",ex:"九点",exvn:"chín giờ"},
+  {h:"开",py:"kāi",vn:"mở/lái",sc:4,pos:"động từ",ex:"开门",exvn:"mở cửa"},
+  {h:"看",py:"kàn",vn:"nhìn/xem",sc:9,pos:"động từ",ex:"看书",exvn:"đọc sách"},
+  {h:"看见",py:"kànjiàn",vn:"nhìn thấy",sc:11,pos:"động từ",ex:"看见了",exvn:"nhìn thấy rồi"},
+  {h:"块",py:"kuài",vn:"đồng (tiền)/mảnh",sc:7,pos:"lượng từ",ex:"一块钱",exvn:"một đồng"},
+  {h:"来",py:"lái",vn:"đến",sc:7,pos:"động từ",ex:"来了",exvn:"đến rồi"},
+  {h:"老师",py:"lǎoshī",vn:"giáo viên",sc:10,pos:"danh từ",ex:"老师好",exvn:"chào giáo viên"},
+  {h:"了",py:"le",vn:"rồi (trợ từ)",sc:2,pos:"trợ từ",ex:"来了",exvn:"đến rồi"},
+  {h:"冷",py:"lěng",vn:"lạnh",sc:7,pos:"tính từ",ex:"很冷",exvn:"rất lạnh"},
+  {h:"里",py:"lǐ",vn:"trong/bên trong",sc:7,pos:"danh từ",ex:"家里",exvn:"trong nhà"},
+  {h:"六",py:"liù",vn:"sáu",sc:4,pos:"số từ",ex:"六个",exvn:"sáu cái"},
+  {h:"妈妈",py:"māma",vn:"mẹ",sc:6,pos:"danh từ",ex:"我妈妈",exvn:"mẹ tôi"},
+  {h:"吗",py:"ma",vn:"(trợ từ hỏi)",sc:6,pos:"trợ từ",ex:"好吗",exvn:"có tốt không"},
+  {h:"买",py:"mǎi",vn:"mua",sc:6,pos:"động từ",ex:"买东西",exvn:"mua đồ"},
+  {h:"猫",py:"māo",vn:"mèo",sc:11,pos:"danh từ",ex:"一只猫",exvn:"một con mèo"},
+  {h:"没",py:"méi",vn:"không có",sc:7,pos:"phó từ",ex:"没有",exvn:"không có"},
+  {h:"没关系",py:"méi guānxi",vn:"không sao",sc:14,pos:"thành ngữ",ex:"没关系！",exvn:"Không sao!"},
+  {h:"米饭",py:"mǐfàn",vn:"cơm",sc:10,pos:"danh từ",ex:"吃米饭",exvn:"ăn cơm"},
+  {h:"明天",py:"míngtiān",vn:"ngày mai",sc:8,pos:"danh từ",ex:"明天见",exvn:"hẹn gặp ngày mai"},
+  {h:"名字",py:"míngzi",vn:"tên",sc:9,pos:"danh từ",ex:"你的名字",exvn:"tên của bạn"},
+  {h:"哪",py:"nǎ",vn:"nào/đâu",sc:9,pos:"đại từ",ex:"哪个",exvn:"cái nào"},
+  {h:"那",py:"nà",vn:"đó/kia",sc:6,pos:"đại từ",ex:"那个",exvn:"cái đó"},
+  {h:"呢",py:"ne",vn:"(trợ từ hỏi lại)",sc:8,pos:"trợ từ",ex:"你呢",exvn:"còn bạn thì sao"},
+  {h:"能",py:"néng",vn:"có thể",sc:10,pos:"trợ động từ",ex:"能来",exvn:"có thể đến"},
+  {h:"你",py:"nǐ",vn:"bạn",sc:7,pos:"đại từ",ex:"你好",exvn:"xin chào bạn"},
+  {h:"你好",py:"nǐ hǎo",vn:"xin chào",sc:13,pos:"thành ngữ",ex:"你好！",exvn:"Xin chào!"},
+  {h:"年",py:"nián",vn:"năm",sc:6,pos:"danh từ",ex:"今年",exvn:"năm nay"},
+  {h:"女儿",py:"nǚér",vn:"con gái",sc:6,pos:"danh từ",ex:"我女儿",exvn:"con gái tôi"},
+  {h:"朋友",py:"péngyou",vn:"bạn bè",sc:10,pos:"danh từ",ex:"好朋友",exvn:"bạn tốt"},
+  {h:"漂亮",py:"piàoliang",vn:"đẹp",sc:20,pos:"tính từ",ex:"很漂亮",exvn:"rất đẹp"},
+  {h:"苹果",py:"píngguǒ",vn:"táo",sc:16,pos:"danh từ",ex:"吃苹果",exvn:"ăn táo"},
+  {h:"七",py:"qī",vn:"bảy",sc:2,pos:"số từ",ex:"七点",exvn:"bảy giờ"},
+  {h:"钱",py:"qián",vn:"tiền",sc:10,pos:"danh từ",ex:"没钱",exvn:"không có tiền"},
+  {h:"前面",py:"qiánmian",vn:"phía trước",sc:9,pos:"danh từ",ex:"在前面",exvn:"ở phía trước"},
+  {h:"请",py:"qǐng",vn:"mời/làm ơn",sc:10,pos:"động từ",ex:"请坐",exvn:"mời ngồi"},
+  {h:"去",py:"qù",vn:"đi",sc:5,pos:"động từ",ex:"去哪里",exvn:"đi đâu"},
+  {h:"热",py:"rè",vn:"nóng",sc:10,pos:"tính từ",ex:"很热",exvn:"rất nóng"},
+  {h:"人",py:"rén",vn:"người",sc:2,pos:"danh từ",ex:"中国人",exvn:"người Trung Quốc"},
+  {h:"认识",py:"rènshi",vn:"biết/quen",sc:14,pos:"động từ",ex:"认识你",exvn:"quen biết bạn"},
+  {h:"日",py:"rì",vn:"ngày/mặt trời",sc:4,pos:"danh từ",ex:"今日",exvn:"hôm nay"},
+  {h:"三",py:"sān",vn:"ba",sc:3,pos:"số từ",ex:"三个",exvn:"ba cái"},
+  {h:"商店",py:"shāngdiàn",vn:"cửa hàng",sc:13,pos:"danh từ",ex:"去商店",exvn:"đến cửa hàng"},
+  {h:"上",py:"shàng",vn:"trên",sc:3,pos:"danh từ",ex:"上面",exvn:"phía trên"},
+  {h:"上午",py:"shàngwǔ",vn:"buổi sáng",sc:6,pos:"danh từ",ex:"上午好",exvn:"chào buổi sáng"},
+  {h:"少",py:"shǎo",vn:"ít",sc:4,pos:"tính từ",ex:"很少",exvn:"rất ít"},
+  {h:"谁",py:"shéi",vn:"ai",sc:10,pos:"đại từ",ex:"你是谁",exvn:"bạn là ai"},
+  {h:"什么",py:"shénme",vn:"cái gì",sc:6,pos:"đại từ",ex:"是什么",exvn:"là cái gì"},
+  {h:"生日",py:"shēngrì",vn:"sinh nhật",sc:9,pos:"danh từ",ex:"生日快乐",exvn:"chúc sinh nhật vui vẻ"},
+  {h:"时候",py:"shíhou",vn:"lúc/khi",sc:10,pos:"danh từ",ex:"什么时候",exvn:"khi nào"},
+  {h:"是",py:"shì",vn:"là",sc:9,pos:"động từ",ex:"我是学生",exvn:"tôi là học sinh"},
+  {h:"书",py:"shū",vn:"sách",sc:10,pos:"danh từ",ex:"看书",exvn:"đọc sách"},
+  {h:"水",py:"shuǐ",vn:"nước",sc:4,pos:"danh từ",ex:"喝水",exvn:"uống nước"},
+  {h:"水果",py:"shuǐguǒ",vn:"hoa quả",sc:12,pos:"danh từ",ex:"吃水果",exvn:"ăn hoa quả"},
+  {h:"睡觉",py:"shuìjiào",vn:"ngủ",sc:16,pos:"động từ",ex:"去睡觉",exvn:"đi ngủ"},
+  {h:"说",py:"shuō",vn:"nói",sc:9,pos:"động từ",ex:"说汉语",exvn:"nói tiếng Trung"},
+  {h:"四",py:"sì",vn:"bốn",sc:5,pos:"số từ",ex:"四个",exvn:"bốn cái"},
+  {h:"岁",py:"suì",vn:"tuổi",sc:6,pos:"danh từ",ex:"几岁",exvn:"mấy tuổi"},
+  {h:"他",py:"tā",vn:"anh ấy",sc:5,pos:"đại từ",ex:"他是谁",exvn:"anh ấy là ai"},
+  {h:"她",py:"tā",vn:"cô ấy",sc:6,pos:"đại từ",ex:"她是谁",exvn:"cô ấy là ai"},
+  {h:"太",py:"tài",vn:"quá",sc:4,pos:"phó từ",ex:"太好了",exvn:"tốt quá"},
+  {h:"天气",py:"tiānqì",vn:"thời tiết",sc:8,pos:"danh từ",ex:"天气好",exvn:"thời tiết tốt"},
+  {h:"听",py:"tīng",vn:"nghe",sc:7,pos:"động từ",ex:"听音乐",exvn:"nghe nhạc"},
+  {h:"同学",py:"tóngxué",vn:"bạn học",sc:10,pos:"danh từ",ex:"我同学",exvn:"bạn học của tôi"},
+  {h:"喂",py:"wèi",vn:"alô/này",sc:12,pos:"thán từ",ex:"喂！",exvn:"Alô!"},
+  {h:"我",py:"wǒ",vn:"tôi",sc:7,pos:"đại từ",ex:"我是",exvn:"tôi là"},
+  {h:"我们",py:"wǒmen",vn:"chúng tôi",sc:9,pos:"đại từ",ex:"我们去",exvn:"chúng tôi đi"},
+  {h:"五",py:"wǔ",vn:"năm",sc:4,pos:"số từ",ex:"五个",exvn:"năm cái"},
+  {h:"下",py:"xià",vn:"dưới/tiếp theo",sc:3,pos:"danh từ",ex:"下面",exvn:"phía dưới"},
+  {h:"下午",py:"xiàwǔ",vn:"buổi chiều",sc:6,pos:"danh từ",ex:"下午好",exvn:"chào buổi chiều"},
+  {h:"下雨",py:"xià yǔ",vn:"mưa",sc:9,pos:"động từ",ex:"下雨了",exvn:"trời mưa rồi"},
+  {h:"先生",py:"xiānsheng",vn:"ông/thầy",sc:9,pos:"danh từ",ex:"王先生",exvn:"ông Vương"},
+  {h:"现在",py:"xiànzài",vn:"bây giờ",sc:8,pos:"danh từ",ex:"现在几点",exvn:"bây giờ mấy giờ"},
+  {h:"想",py:"xiǎng",vn:"muốn/nghĩ",sc:13,pos:"động từ",ex:"想去",exvn:"muốn đi"},
+  {h:"小",py:"xiǎo",vn:"nhỏ/bé",sc:3,pos:"tính từ",ex:"很小",exvn:"rất nhỏ"},
+  {h:"小姐",py:"xiǎojiě",vn:"cô",sc:9,pos:"danh từ",ex:"王小姐",exvn:"cô Vương"},
+  {h:"些",py:"xiē",vn:"vài/một số",sc:8,pos:"lượng từ",ex:"一些",exvn:"một vài"},
+  {h:"写",py:"xiě",vn:"viết",sc:5,pos:"động từ",ex:"写字",exvn:"viết chữ"},
+  {h:"谢谢",py:"xièxie",vn:"cảm ơn",sc:17,pos:"thành ngữ",ex:"谢谢你！",exvn:"Cảm ơn bạn!"},
+  {h:"星期",py:"xīngqī",vn:"tuần/thứ",sc:13,pos:"danh từ",ex:"星期一",exvn:"thứ hai"},
+  {h:"学生",py:"xuésheng",vn:"học sinh",sc:13,pos:"danh từ",ex:"我是学生",exvn:"tôi là học sinh"},
+  {h:"学习",py:"xuéxí",vn:"học tập",sc:16,pos:"động từ",ex:"学习汉语",exvn:"học tiếng Trung"},
+  {h:"学校",py:"xuéxiào",vn:"trường học",sc:16,pos:"danh từ",ex:"去学校",exvn:"đến trường"},
+  {h:"一",py:"yī",vn:"một",sc:1,pos:"số từ",ex:"一个人",exvn:"một người"},
+  {h:"一点儿",py:"yīdiǎnr",vn:"một chút",sc:11,pos:"số lượng từ",ex:"一点儿水",exvn:"một chút nước"},
+  {h:"医生",py:"yīshēng",vn:"bác sĩ",sc:13,pos:"danh từ",ex:"看医生",exvn:"đi khám bác sĩ"},
+  {h:"医院",py:"yīyuàn",vn:"bệnh viện",sc:13,pos:"danh từ",ex:"去医院",exvn:"đến bệnh viện"},
+  {h:"椅子",py:"yǐzi",vn:"ghế",sc:12,pos:"danh từ",ex:"坐椅子",exvn:"ngồi ghế"},
+  {h:"有",py:"yǒu",vn:"có",sc:6,pos:"động từ",ex:"有钱",exvn:"có tiền"},
+  {h:"月",py:"yuè",vn:"tháng/mặt trăng",sc:4,pos:"danh từ",ex:"一月",exvn:"tháng một"},
+  {h:"再见",py:"zàijiàn",vn:"tạm biệt",sc:11,pos:"thành ngữ",ex:"再见！",exvn:"Tạm biệt!"},
+  {h:"在",py:"zài",vn:"ở/đang",sc:6,pos:"động/giới từ",ex:"在家",exvn:"ở nhà"},
+  {h:"怎么",py:"zěnme",vn:"thế nào",sc:7,pos:"đại từ",ex:"怎么了",exvn:"thế nào rồi"},
+  {h:"怎么样",py:"zěnmeyàng",vn:"như thế nào",sc:10,pos:"đại từ",ex:"怎么样",exvn:"như thế nào"},
+  {h:"这",py:"zhè",vn:"này",sc:7,pos:"đại từ",ex:"这个",exvn:"cái này"},
+  {h:"中国",py:"Zhōngguó",vn:"Trung Quốc",sc:8,pos:"danh từ riêng",ex:"中国人",exvn:"người Trung Quốc"},
+  {h:"中午",py:"zhōngwǔ",vn:"buổi trưa",sc:8,pos:"danh từ",ex:"中午好",exvn:"chào buổi trưa"},
+  {h:"住",py:"zhù",vn:"sống/ở",sc:7,pos:"động từ",ex:"住在哪里",exvn:"sống ở đâu"},
+  {h:"桌子",py:"zhuōzi",vn:"bàn",sc:10,pos:"danh từ",ex:"桌子上",exvn:"trên bàn"},
+  {h:"字",py:"zì",vn:"chữ",sc:6,pos:"danh từ",ex:"写字",exvn:"viết chữ"},
+  {h:"坐",py:"zuò",vn:"ngồi/đi (phương tiện)",sc:7,pos:"động từ",ex:"请坐",exvn:"mời ngồi"},
+  {h:"做",py:"zuò",vn:"làm",sc:11,pos:"động từ",ex:"做什么",exvn:"làm gì"},
+];
+
+// ── STATE ──
+let cards=[...HSK1], fcIdx=0, revealed=false;
+let learned=new Set(JSON.parse(localStorage.getItem('hsk1_learned')||'[]'));
+let drawIdx=0, showGuide=false, strokes=[], currentStroke=[], isDrawing=false;
+let quizScore=0,quizTotal=0,quizAnswered=false,quizUsed=new Set();
+let currentCategory='all';
+let examType2='full', examQuestions=[], examAnswers={}, examIdx=0;
+let examTimerInterval=null, examStartTime=0, examTotalSeconds=0, examElapsed=0;
+let examReviewMode=false;
+
+function saveProgress(){ localStorage.setItem('hsk1_learned',JSON.stringify([...learned])); updateLearnedBadge(); }
+function updateLearnedBadge(){ document.getElementById('learnedBadge').textContent=learned.size+' / 150 ✓'; }
+updateLearnedBadge();
+
+// ── TABS ──
+function switchTab(name, btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  if(btn) btn.classList.add('active');
+  document.getElementById('scrollArea').scrollTop=0;
+  if(name==='list') renderWordGrid();
+  if(name==='quiz') resetQuiz();
+}
+
+// ── FLASHCARD ──
+function updateFC(){
+  const w=cards[fcIdx];
+  document.getElementById('fcHanzi').textContent=w.h;
+  document.getElementById('fcPinyin').style.display='none';
+  document.getElementById('fcMeaning').style.display='none';
+  document.getElementById('fcPinyin').textContent=w.py;
+  document.getElementById('fcMeaning').textContent=w.vn;
+  document.getElementById('fcStrokeBadge').textContent=w.sc+' nét';
+  document.getElementById('fcStrokeBadge').style.display='none';
+  document.getElementById('fcHint').style.display='flex';
+  document.getElementById('fcCard').style.background='';
+  document.getElementById('fcEx').textContent=w.ex||'—';
+  document.getElementById('fcExVn').textContent=w.exvn||'—';
+  document.getElementById('fcMeta').textContent=w.sc+' nét · '+w.pos;
+  document.getElementById('fcProg').textContent=(fcIdx+1)+' / '+cards.length;
+  revealed=false;
+}
+function revealCard(){
+  if(revealed)return; revealed=true;
+  document.getElementById('fcPinyin').style.display='block';
+  document.getElementById('fcMeaning').style.display='block';
+  document.getElementById('fcStrokeBadge').style.display='block';
+  document.getElementById('fcHint').style.display='none';
+  document.getElementById('fcCard').style.background='var(--surface2)';
+}
+function fcNav(d){ fcIdx=(fcIdx+d+cards.length)%cards.length; updateFC(); }
+function shuffleCards(){ cards=[...HSK1].sort(()=>Math.random()-.5); fcIdx=0; updateFC(); }
+function markLearned(){ learned.add(cards[fcIdx].h); saveProgress(); fcNav(1); }
+updateFC();
+
+// ── DRAW ──
+const canvas=document.getElementById('drawCanvas');
+const ctx=canvas.getContext('2d');
+function getTextColor(){ return getComputedStyle(document.documentElement).getPropertyValue('--text').trim()||'#1c1a17'; }
+
+function updateDraw(){
+  const w=HSK1[drawIdx];
+  document.getElementById('drawHanzi').textContent=w.h;
+  document.getElementById('drawPinyin').textContent=w.py;
+  document.getElementById('drawMeaning').textContent=w.vn;
+  document.getElementById('drawStrokes').textContent=w.sc+' nét';
+  document.getElementById('drawPos').textContent=w.pos;
+  document.getElementById('drawEx').textContent=(w.ex||'')+(w.exvn?' — '+w.exvn:'');
+  document.getElementById('drawProg').textContent=(drawIdx+1)+' / '+HSK1.length;
+  clearCanvas();
+  const g=document.getElementById('guideOverlay');
+  if(showGuide){ g.textContent=w.h; g.style.display='block'; } else { g.style.display='none'; }
+}
+
+function drawNav(d){ drawIdx=(drawIdx+d+HSK1.length)%HSK1.length; updateDraw(); }
+function drawRandom(){ drawIdx=Math.floor(Math.random()*HSK1.length); updateDraw(); }
+function clearCanvas(){ ctx.clearRect(0,0,280,280); strokes=[]; }
+function undoStroke(){ if(strokes.length){ strokes.pop(); redrawStrokes(); } }
+function redrawStrokes(){
+  ctx.clearRect(0,0,280,280);
+  strokes.forEach(s=>{
+    if(s.length<2)return;
+    ctx.beginPath(); ctx.moveTo(s[0].x,s[0].y);
+    s.forEach(p=>ctx.lineTo(p.x,p.y));
+    ctx.strokeStyle=getTextColor(); ctx.lineWidth=3.5; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.stroke();
+  });
+}
+function toggleGuide(){
+  showGuide=!showGuide;
+  const g=document.getElementById('guideOverlay');
+  g.style.display=showGuide?'block':'none';
+  if(showGuide) g.textContent=HSK1[drawIdx].h;
+  document.getElementById('guideBtn').textContent=showGuide?'🙈 Ẩn':'👁 Mẫu';
+}
+function getPos(e,el){
+  const r=el.getBoundingClientRect();
+  const t=e.touches?e.touches[0]:e;
+  return {x:(t.clientX-r.left)*(280/r.width), y:(t.clientY-r.top)*(280/r.height)};
+}
+canvas.addEventListener('mousedown',e=>{ isDrawing=true; currentStroke=[getPos(e,canvas)]; });
+canvas.addEventListener('mousemove',e=>{
+  if(!isDrawing)return;
+  currentStroke.push(getPos(e,canvas));
+  redrawStrokes();
+  if(currentStroke.length>1){
+    ctx.beginPath(); ctx.moveTo(currentStroke[0].x,currentStroke[0].y);
+    currentStroke.forEach(p=>ctx.lineTo(p.x,p.y));
+    ctx.strokeStyle=getTextColor(); ctx.lineWidth=3.5; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.stroke();
+  }
+});
+canvas.addEventListener('mouseup',()=>{ if(isDrawing){ isDrawing=false; strokes.push([...currentStroke]); currentStroke=[]; } });
+canvas.addEventListener('touchstart',e=>{ e.preventDefault(); isDrawing=true; currentStroke=[getPos(e,canvas)]; },{passive:false});
+canvas.addEventListener('touchmove',e=>{
+  e.preventDefault();
+  if(!isDrawing)return;
+  currentStroke.push(getPos(e,canvas));
+  redrawStrokes();
+  if(currentStroke.length>1){
+    ctx.beginPath(); ctx.moveTo(currentStroke[0].x,currentStroke[0].y);
+    currentStroke.forEach(p=>ctx.lineTo(p.x,p.y));
+    ctx.strokeStyle=getTextColor(); ctx.lineWidth=3.5; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.stroke();
+  }
+},{passive:false});
+canvas.addEventListener('touchend',()=>{ if(isDrawing){ isDrawing=false; strokes.push([...currentStroke]); currentStroke=[]; } });
+function rateWord(r){ if(r==='easy'){ learned.add(HSK1[drawIdx].h); saveProgress(); } drawNav(1); }
+updateDraw();
+
+// ── QUIZ ──
+function getDistractors(correct,field,count=3){
+  let d=[]; const pool=[...HSK1];
+  while(d.length<count){ const r=pool[Math.floor(Math.random()*pool.length)]; if(r.h!==correct.h&&!d.find(x=>x[field]===r[field])) d.push(r); }
+  return d;
+}
+function resetQuiz(){ quizScore=0; quizTotal=0; quizUsed.clear(); updateQuizScore(); nextQuiz(); }
+function updateQuizScore(){
+  document.getElementById('quizScoreLbl').textContent=quizScore+' / '+quizTotal;
+  const pct=quizTotal>0?Math.round(quizScore/quizTotal*100):0;
+  document.getElementById('quizFill').style.width=pct+'%';
+  document.getElementById('quizPct').textContent=quizTotal>0?pct+'%':'—';
+}
+function nextQuiz(){
+  quizAnswered=false; document.getElementById('quizResult').textContent='';
+  const mode=document.getElementById('quizMode').value;
+  const avail=[...HSK1].filter((_,i)=>!quizUsed.has(i));
+  if(!avail.length){ quizUsed.clear(); }
+  const pool=[...HSK1].filter((_,i)=>!quizUsed.has(i));
+  const correct=pool[Math.floor(Math.random()*pool.length)];
+  quizUsed.add(HSK1.indexOf(correct));
+  const d=getDistractors(correct,'h',3);
+  const choices=[correct,...d].sort(()=>Math.random()-.5);
+  if(mode==='vn'){ document.getElementById('quizInstruct').textContent='Chọn nghĩa tiếng Việt đúng'; document.getElementById('quizChar').textContent=correct.h; document.getElementById('quizPy').textContent=correct.py; }
+  else if(mode==='py'){ document.getElementById('quizInstruct').textContent='Chọn Pinyin đúng'; document.getElementById('quizChar').textContent=correct.h; document.getElementById('quizPy').textContent=''; }
+  else { document.getElementById('quizInstruct').textContent='Chọn chữ Hán đúng'; document.getElementById('quizChar').textContent=correct.vn; document.getElementById('quizPy').textContent=''; }
+  const el=document.getElementById('quizChoices'); el.innerHTML='';
+  choices.forEach(ch=>{
+    const b=document.createElement('button'); b.className='choice';
+    b.textContent=mode==='vn'?ch.vn:mode==='py'?ch.py:ch.h+' ('+ch.py+')';
+    b.onclick=()=>{
+      if(quizAnswered)return; quizAnswered=true; quizTotal++;
+      const ok=ch.h===correct.h;
+      if(ok){ quizScore++; b.classList.add('correct'); document.getElementById('quizResult').textContent='✓ Đúng! '+correct.h+' — '+correct.vn; }
+      else { b.classList.add('wrong'); document.getElementById('quizResult').textContent='✗ Sai! Đáp án: '+(mode==='rev'?correct.h:mode==='py'?correct.py:correct.vn); document.querySelectorAll('.choice').forEach(x=>{ const m=mode==='vn'?x.textContent===correct.vn:mode==='py'?x.textContent===correct.py:x.textContent.startsWith(correct.h); if(m) x.classList.add('correct'); }); }
+      updateQuizScore();
+    };
+    el.appendChild(b);
+  });
+}
+resetQuiz();
+
+// ── EXAM ──
+function selectExamType(t){
+  examType2=t;
+  document.querySelectorAll('.exam-opt').forEach(e=>e.classList.remove('selected'));
+  document.getElementById('opt-'+t).classList.add('selected');
+}
+function buildExamQuestions(type,total){
+  const shuffled=[...HSK1].sort(()=>Math.random()-.5);
+  const questions=[];
+  const sections=type==='listen'
+    ?[{name:'Nghe hiểu',cls:'sec-listen',label:'🎧 Nghe hiểu',count:total,qTypes:['listenPick','listenYesNo']}]
+    :type==='read'
+    ?[{name:'Đọc hiểu',cls:'sec-read',label:'📖 Đọc hiểu',count:total,qTypes:['readMeaning','readSentence','readMatch']}]
+    :type==='quick'
+    ?[{name:'Tổng hợp',cls:'sec-listen',label:'⚡ Tổng hợp',count:total,qTypes:['listenPick','readMeaning','readSentence','writePick']}]
+    :[
+      {name:'Nghe hiểu',cls:'sec-listen',label:'🎧 Nghe hiểu',count:Math.round(total*.375),qTypes:['listenPick','listenYesNo']},
+      {name:'Đọc hiểu',cls:'sec-read',label:'📖 Đọc hiểu',count:Math.round(total*.5),qTypes:['readMeaning','readSentence','readMatch']},
+      {name:'Viết',cls:'sec-write',label:'✍️ Viết',count:Math.max(1,total-Math.round(total*.375)-Math.round(total*.5)),qTypes:['writePick','writeOrder']}
+    ];
+  let wi=0;
+  sections.forEach(sec=>{ for(let i=0;i<sec.count;i++){ const w=shuffled[wi%shuffled.length]; wi++; questions.push(buildQ(w,sec.qTypes[Math.floor(Math.random()*sec.qTypes.length)],sec)); } });
+  return questions;
+}
+function buildQ(w,qtype,sec){
+  const d3=()=>{ let d=[],pool=[...HSK1]; while(d.length<3){ const r=pool[Math.floor(Math.random()*pool.length)]; if(r.h!==w.h&&!d.find(x=>x.h===r.h)) d.push(r); } return d; };
+  if(qtype==='listenPick'){ const d=d3(),ch=[w,...d].sort(()=>Math.random()-.5); return {word:w,sec,qtype,question:`Từ "${w.py}" có nghĩa là gì?`,choices:ch.map(c=>c.vn),answer:w.vn}; }
+  if(qtype==='listenYesNo'){ const ok=Math.random()>.5,fv=ok?w.vn:HSK1.filter(x=>x.h!==w.h)[Math.floor(Math.random()*(HSK1.length-1))].vn; return {word:w,sec,qtype,question:`"${w.h}" (${w.py}) có nghĩa là "${fv}" phải không?`,choices:['Đúng','Sai'],answer:ok?'Đúng':'Sai'}; }
+  if(qtype==='readMeaning'){ const d=d3(),ch=[w,...d].sort(()=>Math.random()-.5); return {word:w,sec,qtype,question:`"${w.h}" nghĩa là gì?`,choices:ch.map(c=>c.vn),answer:w.vn}; }
+  if(qtype==='readSentence'){ const d=d3(),ch=[w,...d].sort(()=>Math.random()-.5); return {word:w,sec,qtype,question:`Hoàn thành: "${w.ex}" — "${w.exvn.replace(w.vn.split('/')[0],'____')}"`,choices:ch.map(c=>c.vn),answer:w.vn}; }
+  if(qtype==='readMatch'){ const d=d3(),ch=[w,...d].sort(()=>Math.random()-.5); return {word:w,sec,qtype,question:`Chọn chữ Hán đúng cho: "${w.vn}"`,choices:ch.map(c=>c.h+' ('+c.py+')'),answer:w.h+' ('+w.py+')'}; }
+  if(qtype==='writePick'){ const d=d3(),ch=[w,...d].sort(()=>Math.random()-.5); return {word:w,sec,qtype,question:`Chữ Hán nào có nghĩa "${w.vn}" (${w.py})?`,choices:ch.map(c=>c.h),answer:w.h}; }
+  const d=d3(),ch=[w,...d].sort(()=>Math.random()-.5); return {word:w,sec,qtype,question:`Từ nào có nghĩa là "${w.vn}"?`,choices:ch.map(c=>c.h+' — '+c.py),answer:w.h+' — '+w.py};
+}
+function startExam(){
+  const total=parseInt(document.getElementById('examQCount').value);
+  const mins=parseInt(document.getElementById('examTime').value);
+  examQuestions=buildExamQuestions(examType2,total);
+  examAnswers={}; examIdx=0; examReviewMode=false;
+  examTotalSeconds=mins*60; examElapsed=0; examStartTime=Date.now();
+  document.getElementById('examSetup').style.display='none';
+  document.getElementById('examRunning').style.display='block';
+  document.getElementById('examResult').style.display='none';
+  renderExamDots(); renderExamQ();
+  if(mins>0){ clearInterval(examTimerInterval); examTimerInterval=setInterval(tickTimer,1000); updateTimerDisplay(); }
+  else document.getElementById('examTimer').textContent='∞';
+}
+function tickTimer(){
+  examElapsed=Math.floor((Date.now()-examStartTime)/1000);
+  const rem=examTotalSeconds-examElapsed;
+  if(rem<=0){ clearInterval(examTimerInterval); submitExam(); return; }
+  updateTimerDisplay(rem);
+}
+function updateTimerDisplay(rem){
+  if(rem===undefined) rem=examTotalSeconds;
+  const m=Math.floor(rem/60),s=rem%60;
+  const el=document.getElementById('examTimer');
+  el.textContent=m+':'+(s<10?'0':'')+s;
+  el.className='exam-timer '+(rem>examTotalSeconds*.5?'ok':rem>60?'warn':'danger');
+}
+function renderExamDots(){
+  const row=document.getElementById('examDotRow'); row.innerHTML='';
+  examQuestions.forEach((_,i)=>{
+    const d=document.createElement('div');
+    d.className='exam-dot'+(i===examIdx?' current':'')+(examAnswers[i]?' answered':'');
+    d.textContent=i+1; d.onclick=()=>{ examIdx=i; renderExamQ(); };
+    row.appendChild(d);
+  });
+}
+function renderExamQ(){
+  const q=examQuestions[examIdx];
+  document.getElementById('examQNum').textContent='Câu '+(examIdx+1)+' / '+examQuestions.length;
+  document.getElementById('examSecLabel').textContent=q.sec.label;
+  document.getElementById('examSecLabel').className='exam-section-badge '+q.sec.cls;
+  document.getElementById('examQText').textContent=q.question;
+  document.getElementById('examFeedback').textContent='';
+  document.getElementById('examProgFill').style.width=(((examIdx+1)/examQuestions.length)*100)+'%';
+  document.getElementById('examNavInfo').textContent=(examIdx+1)+' / '+examQuestions.length;
+  renderExamChoices(q); renderExamDots();
+}
+function renderExamChoices(q){
+  const el=document.getElementById('examChoices'); el.innerHTML='';
+  const sel=examAnswers[examIdx];
+  q.choices.forEach(ch=>{
+    const b=document.createElement('button'); b.className='exam-choice';
+    b.textContent=ch;
+    if(sel===ch) b.classList.add('selected');
+    if(examReviewMode){
+      b.disabled=true;
+      if(ch===q.answer) b.classList.add('correct');
+      else if(sel===ch&&ch!==q.answer) b.classList.add('wrong');
+    } else {
+      b.onclick=()=>{ examAnswers[examIdx]=ch; renderExamChoices(q); renderExamDots(); };
+    }
+    el.appendChild(b);
+  });
+  if(examReviewMode){
+    const fb=document.getElementById('examFeedback');
+    if(sel===q.answer) fb.textContent='✓ Đúng!';
+    else if(sel) fb.textContent='✗ Sai! Đáp án: '+q.answer;
+    else fb.textContent='Chưa trả lời. Đáp án: '+q.answer;
+  }
+}
+function examNav(d){ const ni=examIdx+d; if(ni>=0&&ni<examQuestions.length){ examIdx=ni; renderExamQ(); } }
+function submitExam(){ clearInterval(examTimerInterval); examElapsed=Math.floor((Date.now()-examStartTime)/1000); showExamResult(); }
+function confirmQuit(){ if(confirm('Thoát bài thi?')){ clearInterval(examTimerInterval); showExamSetup(); } }
+function showExamSetup(){ clearInterval(examTimerInterval); document.getElementById('examSetup').style.display='block'; document.getElementById('examRunning').style.display='none'; document.getElementById('examResult').style.display='none'; }
+function showExamResult(){
+  document.getElementById('examRunning').style.display='none';
+  document.getElementById('examResult').style.display='block';
+  const total=examQuestions.length; let correct=0; const sm={};
+  examQuestions.forEach((q,i)=>{ const ok=examAnswers[i]===q.answer; if(ok) correct++; if(!sm[q.sec.name]) sm[q.sec.name]={correct:0,total:0,cls:q.sec.cls}; sm[q.sec.name].total++; if(ok) sm[q.sec.name].correct++; });
+  const pct=Math.round(correct/total*100), score=Math.round(pct*3);
+  document.getElementById('resultNum').textContent=score;
+  let grade='',gc='';
+  if(pct>=90){grade='Xuất sắc 🏆';gc='var(--green)';}
+  else if(pct>=75){grade='Đạt ✓';gc='var(--green)';}
+  else if(pct>=60){grade='Gần đạt 📚';gc='var(--amber)';}
+  else{grade='Cần luyện thêm 💪';gc='var(--red)';}
+  document.getElementById('resultGrade').textContent=grade;
+  document.getElementById('resultGrade').style.color=gc;
+  document.getElementById('resultSub').textContent=correct+'/'+total+' câu đúng ('+pct+'%)';
+  document.getElementById('resultCircle').style.borderColor=gc;
+  const sc=document.getElementById('statCorrect'); sc.textContent=correct; sc.style.color='var(--green)';
+  const sw=document.getElementById('statWrong'); sw.textContent=total-correct; sw.style.color='var(--red)';
+  const m=Math.floor(examElapsed/60),s=examElapsed%60;
+  document.getElementById('statTime').textContent=m+'m'+(s<10?'0':'')+s+'s';
+  const bd=document.getElementById('resultBreakdown'); bd.innerHTML='';
+  Object.entries(sm).forEach(([name,data])=>{ const p=Math.round(data.correct/data.total*100),color=p>=75?'var(--green)':p>=60?'var(--amber)':'var(--red)'; bd.innerHTML+=`<div class="breakdown-row"><span class="breakdown-name">${name}</span><div class="breakdown-track"><div class="breakdown-fill" style="width:${p}%;background:${color}"></div></div><span class="breakdown-pct" style="color:${color}">${p}%</span></div>`; });
+  const wrongs=examQuestions.filter((_,i)=>examAnswers[i]!==examQuestions[i].answer);
+  const wr=document.getElementById('wrongReview');
+  if(wrongs.length>0){
+    wr.innerHTML='<div class="wrong-review-title">Cần ôn lại ('+wrongs.length+')</div>';
+    const seen=new Set();
+    wrongs.forEach(q=>{ if(seen.has(q.word.h))return; seen.add(q.word.h); wr.innerHTML+=`<div class="wrong-item"><div class="wrong-hanzi">${q.word.h}</div><div class="wrong-info"><div class="wr-py">${q.word.py}</div><div class="wr-vn">${q.word.vn}</div></div><span class="wrong-tag">Sai</span></div>`; });
+  } else wr.innerHTML='';
+}
+function reviewExam(){
+  examReviewMode=true; examIdx=0;
+  document.getElementById('examResult').style.display='none';
+  document.getElementById('examRunning').style.display='block';
+  document.getElementById('examTimer').textContent='Xem lại';
+  renderExamDots(); renderExamQ();
+  const dots=document.querySelectorAll('.exam-dot');
+  examQuestions.forEach((q,i)=>{ const ok=examAnswers[i]===q.answer; dots[i].className='exam-dot '+(i===examIdx?'current':'')+(ok?'correct-dot':'wrong-dot'); });
+}
+
+// ── WORDLIST ──
+const cats=['all','số từ','danh từ','động từ','tính từ','phó từ','đại từ','trợ từ','lượng từ','thành ngữ','danh từ riêng'];
+const catLabels={'all':'Tất cả','số từ':'Số từ','danh từ':'Danh từ','động từ':'Động từ','tính từ':'Tính từ','phó từ':'Phó từ','đại từ':'Đại từ','trợ từ':'Trợ từ','lượng từ':'Lượng từ','thành ngữ':'Thành ngữ','danh từ riêng':'DT riêng'};
+function renderCats(){
+  document.getElementById('catFilters').innerHTML=cats.map(c=>`<span class="cat-pill${c===currentCategory?' active':''}" onclick="setCategory('${c}')">${catLabels[c]}</span>`).join('');
+}
+function setCategory(c){ currentCategory=c; renderCats(); filterWords(); }
+function filterWords(){
+  const q=document.getElementById('searchInput').value.toLowerCase();
+  const filtered=HSK1.filter(w=>(currentCategory==='all'||w.pos.includes(currentCategory))&&(!q||w.h.includes(q)||w.py.toLowerCase().includes(q)||w.vn.toLowerCase().includes(q)));
+  document.getElementById('wordGrid').innerHTML=filtered.map(w=>`<div class="word-chip${learned.has(w.h)?' learned':''}" onclick="goDrawWord('${w.h}')"><div class="chip-h">${w.h}</div><div class="chip-py">${w.py}</div><div class="chip-vn">${w.vn}</div></div>`).join('');
+}
+function goDrawWord(h){ drawIdx=HSK1.findIndex(w=>w.h===h); updateDraw(); document.querySelectorAll('.nav-tab')[1].click(); }
+renderCats(); filterWords();
+</script>
+</body>
+</html>
